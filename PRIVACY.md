@@ -1,6 +1,6 @@
 # LinkJam Privacy Policy
 
-**Last updated:** December 9, 2026
+**Last updated:** December 16, 2026
 
 ## Responsible for data processing
 
@@ -23,6 +23,8 @@ LinkJam asks for these permissions:
 
 The app writes technical logs (sync timing, a list of the MIDI devices you connected and the template each one uses) to its own folder, which you can open in the Files app. These files leave your device only if you share them yourself or, for an extract of the MIDI device list, if Share Diagnostics is on (see below).
 
+The app remembers on the device whether it has joined an online session as a guest. This leaves your device only as a count in the Usage report, if Share Diagnostics is on.
+
 ## Ableton Link and Link Audio
 
 Tempo sync with Ableton Link and audio over Link Audio run in your local network, directly between devices. No server is involved.
@@ -35,7 +37,11 @@ To open or join a room, the app contacts a signaling server that I run on Cloudf
 
 Audio and session data then travel directly between the two devices and are encrypted end to end (WebRTC data channels with DTLS). To find a direct path, each device asks Cloudflare's STUN server for its public IP address. If a direct connection is not possible, a Cloudflare TURN relay forwards the encrypted packets without being able to read them.
 
-Your partner receives the audio of your decks, title, artist, artwork, waveform and beat grid of the tracks you load, samples of shared sampler pads, the DJ name and colour you choose, and, while your partner browses it, the playlists and track lists of your library. None of this is stored on a server.
+Your partner receives the audio of your decks, title, artist, artwork, waveform and beat grid of the tracks you load, samples of shared sampler pads, and the DJ name and colour you choose. None of this is stored on a server.
+
+By default your partner may browse your library. Your partner then sees playlists and track lists with title, artist and artwork, can preview a track (LinkJam sends the audio of that track encrypted through the session, without transferring the file) and can load tracks onto your decks, which LinkJam loads on your device from your library. You can turn this off at any time in the online session window with “Partner can browse my library and load my decks”.
+
+When you share the room code with Share Code, the text contains a link to linkjam.app/join/ with the code. On a device with LinkJam the link opens the app directly, without the server. Without LinkJam, linkjam.app redirects to the App Store and stores nothing.
 
 ## Controller template updates
 
@@ -45,7 +51,7 @@ This is on by default. You can turn it off under Settings, MIDI, MIDI Settings, 
 
 ## Share Diagnostics
 
-Share Diagnostics is off by default. Once per installation, LinkJam asks at launch whether you want to share technical reports, only after the start window is closed and while no deck is playing. Share turns Share Diagnostics on, Not Now leaves it off. LinkJam does not ask again, and the switch stays in the settings (Settings, General, Share Diagnostics). Your answer stays on your device; in an online session each device asks for itself.
+Share Diagnostics is off by default. Once per installation, LinkJam asks at launch whether you want to share technical reports, only after the start window is closed and while no deck is playing. Share turns Share Diagnostics on, Not Now leaves it off. LinkJam does not ask again, and the switch stays in the settings (Settings, Privacy, Share Diagnostics). Your answer stays on your device; in an online session each device asks for itself.
 
 If you turn it on, you consent to LinkJam sending technical reports to a server that I run on Cloudflare. I use them to correct controller templates, to find crashes, audio problems and plugins that fail to load, to make track analysis and stem separation faster, to reduce the processing load on different devices, to decide which system versions and devices LinkJam supports, and to see which features are used. You can withdraw your consent at any time by turning the switch off. The app then stops collecting and sending, and deletes what it had collected for reports and not yet sent.
 
@@ -57,7 +63,7 @@ Each report contains the app version, build number and platform (iPad, iPhone or
 | Versions | System version, device model (for example iPad13,1), app language | Once per app version |
 | Audio output | Type of output (built-in, wired, USB, HDMI, Bluetooth, AirPlay or other), its name only for built-in, wired, USB and HDMI outputs, number of channels, sample rate, buffer size, how often it was used that day | At most once a day |
 | Crashes and hangs | From Apple's MetricKit: type (crash, hang, CPU), device model, system version, build, exception type and code, signal, reason for termination without file paths, name of the exception without its message, duration or CPU time, and the call stack as binary name, UUID and offset | When the system delivers them |
-| Feature use | For each day, numbers only: how often you trigger features on screen or with a controller (setting, playing and deleting hot cues, saved loops, loops and auto loop, loop length, beat jump, roll, slicer, sync, key lock, slip, recording, sampler pads, mute and solo per stem, reverb and delay, keys on your partner's deck), how often you load tracks from the library (split into Apple Music and file), how often you open views such as Settings, the library or the plugin browser, how often you switch stems on, start sessions, load instruments and effects and connect MIDI devices, whether a MIDI controller was used, the highest number of decks playing at once, and the minutes the app was in the foreground, decks were playing, a session was running and the device was in portrait or landscape | After the day has ended |
+| Feature use | For each day, numbers only: how often you trigger features on screen or with a controller (setting, playing and deleting hot cues, saved loops, loops and auto loop, loop length, beat jump, roll, slicer, sync, key lock, slip, recording, sampler pads, mute and solo per stem, reverb and delay, keys on your partner's deck), how often you load tracks from the library (split into Apple Music and file), how often you open views such as Settings, the library or the plugin browser, how often you switch stems on, start sessions (split into host and guest), open an invite link, load instruments and effects and connect MIDI devices, how often you buy something (per product: Pro monthly, Pro yearly, Lifetime, Online) and whether a purchase happened on a device that had joined a session as a guest, whether a MIDI controller was used, the highest number of decks playing at once, and the minutes the app was in the foreground, decks were playing, a session was running and the device was in portrait or landscape | After the day has ended |
 | Plugins | For each day and Audio Unit plugin (effect, instrument, MIDI effect): type, the plugin's four-character codes, manufacturer and name as the system lists them, version, how often it was loaded and how long loading took (median and longest), how often loading failed, with the error code | After the day has ended |
 | Analysis | Summarised per day: how many tracks were analysed for tempo and beat grid and how many were separated into stems, how long that took, in seconds and relative to the track length (median, 95th percentile, longest), how long the first result took, by which path (loading onto a deck, library analysis) and on which processor (Neural Engine or fallback on the CPU), and how often and why it failed | After the day has ended |
 | Performance | Device model, system version and, for each day and number of decks playing, the app's processor load (median, 95th percentile, highest), read every ten seconds while the audio engine runs | After the day has ended |
@@ -66,14 +72,19 @@ LinkJam does not send tracks, titles, file names, recordings, library contents, 
 
 The server stores the reports without your IP address and without request headers, with the time of receipt rounded to the full hour. Cloudflare sees the IP address while delivering the request. Logging is turned off for this server. Reports are deleted 12 months after receipt.
 
+## Purchases
+
+Pro subscriptions and purchases go through Apple in the App Store. I receive no payment details, no name and no Apple ID. LinkJam checks your purchases with Apple's StoreKit on the device and keeps the latest state there, so Pro also works offline. Restoring purchases and redeeming codes also go through Apple. Apple's privacy policy applies to the payment.
+
 ## Service provider and transfer to the USA
 
-All servers mentioned above (signaling, TURN relay, controller templates, diagnostics) run on Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, which processes the data on my behalf under its Data Processing Addendum. Data may be processed in the USA. Cloudflare is certified under the EU-U.S. Data Privacy Framework, and transfers rely on the European Commission's adequacy decision for this framework of July 10, 2023.
+All servers mentioned above (signaling, TURN relay, controller templates, diagnostics, the website linkjam.app) run on Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, which processes the data on my behalf under its Data Processing Addendum. Data may be processed in the USA. Cloudflare is certified under the EU-U.S. Data Privacy Framework, and transfers rely on the European Commission's adequacy decision for this framework of July 10, 2023.
 
 ## Legal basis
 
 - Share Diagnostics: your consent (Art. 6(1)(a) GDPR). Withdrawing it does not affect reports sent before.
 - Online sessions: providing the function you start (Art. 6(1)(b) GDPR).
+- Purchases: performing the purchase or subscription (Art. 6(1)(b) GDPR).
 - Controller template updates: my legitimate interest in correct controller templates for everyone who uses LinkJam (Art. 6(1)(f) GDPR). You can object at any time by turning the update off.
 
 ## Your rights

@@ -1,6 +1,6 @@
 # Datenschutzerklärung LinkJam
 
-**Stand:** 9. Dezember 2026
+**Stand:** 16. Dezember 2026
 
 ## Verantwortlicher
 
@@ -23,6 +23,8 @@ LinkJam fragt nach diesen Berechtigungen:
 
 Die App schreibt technische Protokolle (Zeitverhalten des Sync, eine Liste der angeschlossenen MIDI-Geräte mit der Vorlage, die jedes nutzt) in ihren eigenen Ordner, den du in der Dateien-App öffnen kannst. Diese Dateien verlassen dein Gerät nur, wenn du sie selbst teilst oder, bei einem Auszug aus der Liste der MIDI-Geräte, wenn „Share Diagnostics“ an ist (siehe unten).
 
+Die App merkt sich auf dem Gerät, ob es schon einmal als Gast in einer Online-Sitzung war. Das verlässt dein Gerät nur als Zähler im Bericht „Nutzung“, wenn „Share Diagnostics“ an ist.
+
 ## Ableton Link und Link Audio
 
 Der Tempoabgleich über Ableton Link und Audio über Link Audio laufen in deinem lokalen Netzwerk direkt zwischen den Geräten. Ein Server ist nicht beteiligt.
@@ -35,7 +37,11 @@ Um einen Raum zu öffnen oder ihm beizutreten, wendet sich die App an einen Sign
 
 Audio und Daten der Sitzung gehen danach direkt zwischen den beiden Geräten und sind Ende-zu-Ende verschlüsselt (WebRTC-Datenkanäle mit DTLS). Um einen direkten Weg zu finden, fragt jedes Gerät den STUN-Server von Cloudflare nach seiner öffentlichen IP-Adresse. Ist keine direkte Verbindung möglich, leitet ein TURN-Relais von Cloudflare die verschlüsselten Pakete weiter, ohne sie lesen zu können.
 
-Dein Partner bekommt den Ton deiner Decks, Titel, Interpret, Cover, Wellenform und Beatgrid der Tracks, die du lädst, die Samples geteilter Sampler-Pads, den DJ-Namen und die Farbe, die du wählst, und, solange er darin blättert, die Playlists und Tracklisten deiner Bibliothek. Nichts davon wird auf einem Server gespeichert.
+Dein Partner bekommt den Ton deiner Decks, Titel, Interpret, Cover, Wellenform und Beatgrid der Tracks, die du lädst, die Samples geteilter Sampler-Pads und den DJ-Namen und die Farbe, die du wählst. Nichts davon wird auf einem Server gespeichert.
+
+Ab Werk darf dein Partner in deiner Bibliothek blättern. Er sieht dann Playlists und Tracklisten mit Titel, Interpret und Cover, kann einen Track vorhören (LinkJam schickt ihm dafür den Ton dieses Tracks verschlüsselt über die Sitzung, ohne die Datei zu übertragen) und Tracks auf deine Decks laden, wobei LinkJam die Datei auf deinem Gerät aus deiner Bibliothek lädt. Ausschalten kannst du das jederzeit im Fenster der Online-Sitzung mit „Partner can browse my library and load my decks“.
+
+Teilst du den Raumcode mit „Share Code“, enthält der Text einen Link auf linkjam.app/join/ mit dem Code. Öffnet jemand den Link auf einem Gerät mit LinkJam, geht die App direkt auf, ohne dass der Server beteiligt ist. Ohne LinkJam leitet linkjam.app in den App Store weiter und speichert dabei nichts.
 
 ## Nachladen der Controller-Vorlagen
 
@@ -45,7 +51,7 @@ Das ist ab Werk eingeschaltet. Du kannst es unter Settings, MIDI, MIDI Settings,
 
 ## Share Diagnostics
 
-„Share Diagnostics“ ist ab Werk aus. Einmal je Installation fragt LinkJam beim Start, ob du technische Berichte teilen möchtest, und zwar erst, wenn das Startfenster geschlossen ist und kein Deck spielt. „Share“ schaltet „Share Diagnostics“ ein, „Not Now“ lässt es aus. Danach fragt LinkJam nicht wieder, und der Schalter bleibt in den Einstellungen (Settings, General, „Share Diagnostics“). Deine Antwort bleibt auf deinem Gerät, in einer Online-Sitzung fragt jedes Gerät für sich.
+„Share Diagnostics“ ist ab Werk aus. Einmal je Installation fragt LinkJam beim Start, ob du technische Berichte teilen möchtest, und zwar erst, wenn das Startfenster geschlossen ist und kein Deck spielt. „Share“ schaltet „Share Diagnostics“ ein, „Not Now“ lässt es aus. Danach fragt LinkJam nicht wieder, und der Schalter bleibt in den Einstellungen (Settings, Privacy, „Share Diagnostics“). Deine Antwort bleibt auf deinem Gerät, in einer Online-Sitzung fragt jedes Gerät für sich.
 
 Schaltest du es ein, willigst du ein, dass LinkJam technische Berichte an einen Server sendet, den ich bei Cloudflare betreibe. Ich nutze sie, um Controller-Vorlagen zu berichtigen, Abstürze, Audioprobleme und Plugins, die nicht laden, zu finden, die Analyse und die Stems-Trennung schneller zu machen, den Rechenbedarf auf den verschiedenen Geräten zu senken, zu entscheiden, welche Systemversionen und Geräte LinkJam unterstützt, und um zu sehen, welche Funktionen genutzt werden. Du kannst die Einwilligung jederzeit widerrufen, indem du den Schalter ausschaltest. Die App sammelt und sendet dann nichts mehr und löscht, was sie für Berichte gesammelt und noch nicht gesendet hat.
 
@@ -57,7 +63,7 @@ Jeder Bericht enthält App-Version, Build-Nummer und Plattform (iPad, iPhone ode
 | Versionen | Systemversion, Gerätemodell (zum Beispiel iPad13,1), Sprache der App | Einmal je App-Version |
 | Audio-Ausgang | Art des Ausgangs (eingebaut, Kabel, USB, HDMI, Bluetooth, AirPlay oder anderer), sein Name nur bei eingebauten, Kabel-, USB- und HDMI-Ausgängen, Zahl der Kanäle, Abtastrate, Puffergröße, wie oft er an dem Tag genutzt wurde | Höchstens einmal am Tag |
 | Abstürze und Hänger | Aus Apples MetricKit: Art (Absturz, Hänger, CPU), Gerätemodell, Systemversion, Build, Ausnahmetyp und Code, Signal, Grund des Beendens ohne Dateipfade, Name der Ausnahme ohne ihre Nachricht, Dauer oder CPU-Zeit und der Aufrufstapel als Name der Binärdatei, UUID und Versatz | Wenn das System sie liefert |
-| Nutzung | Je Tag nur Zahlen: wie oft du Funktionen am Bildschirm oder mit einem Controller auslöst (Hot Cues setzen, spielen und löschen, Saved Loops, Loops und Auto Loop, Loop-Länge, Beat Jump, Roll, Slicer, Sync, Key Lock, Slip, Aufnahme, Sampler-Pads, Mute und Solo je Stem-Spur, Reverb und Delay, Tasten am Deck deines Partners), wie oft du Tracks aus der Bibliothek lädst (getrennt nach Apple Music und Datei), wie oft du Ansichten wie Einstellungen, Bibliothek oder Plugin-Auswahl öffnest, wie oft du Stems einschaltest, Sitzungen beginnst, Instrumente und Effekte lädst und MIDI-Geräte ansteckst, ob ein MIDI-Controller benutzt wurde, die höchste Zahl gleichzeitig spielender Decks und die Minuten, in denen die App im Vordergrund war, Decks spielten, eine Sitzung lief und das Gerät hochkant oder quer stand | Nach Ablauf des Tages |
+| Nutzung | Je Tag nur Zahlen: wie oft du Funktionen am Bildschirm oder mit einem Controller auslöst (Hot Cues setzen, spielen und löschen, Saved Loops, Loops und Auto Loop, Loop-Länge, Beat Jump, Roll, Slicer, Sync, Key Lock, Slip, Aufnahme, Sampler-Pads, Mute und Solo je Stem-Spur, Reverb und Delay, Tasten am Deck deines Partners), wie oft du Tracks aus der Bibliothek lädst (getrennt nach Apple Music und Datei), wie oft du Ansichten wie Einstellungen, Bibliothek oder Plugin-Auswahl öffnest, wie oft du Stems einschaltest, Sitzungen beginnst (getrennt nach Gastgeber und Gast), einen Einladungslink öffnest, Instrumente und Effekte lädst und MIDI-Geräte ansteckst, wie oft du etwas kaufst (je Produkt: Pro monatlich, Pro jährlich, Lifetime, Online) und ob ein Kauf auf einem Gerät geschah, das schon einmal als Gast in einer Sitzung war, ob ein MIDI-Controller benutzt wurde, die höchste Zahl gleichzeitig spielender Decks und die Minuten, in denen die App im Vordergrund war, Decks spielten, eine Sitzung lief und das Gerät hochkant oder quer stand | Nach Ablauf des Tages |
 | Plugins | Je Tag und Audio-Unit-Plugin (Effekt, Instrument, MIDI-Effekt): Art, die vierstelligen Kennungen des Plugins, Hersteller und Name, wie das System sie führt, Version, wie oft es geladen wurde und wie lange das Laden dauerte (Median und längster Wert), wie oft es scheiterte, mit Fehlercode | Nach Ablauf des Tages |
 | Analyse | Je Tag zusammengefasst: wie viele Tracks auf Tempo und Beatgrid analysiert und wie viele in Stems getrennt wurden, wie lange das dauerte, in Sekunden und im Verhältnis zur Länge der Tracks (Median, 95. Perzentil, längster Wert), wie lange es bis zum ersten Ergebnis dauerte, über welchen Weg (Laden aufs Deck, Analyse der Bibliothek) und mit welchem Rechenweg (Neural Engine oder Ersatz auf dem Prozessor), und wie oft und aus welchem Grund es scheiterte | Nach Ablauf des Tages |
 | Leistung | Gerätemodell, Systemversion und je Tag und Zahl spielender Decks die Prozessorlast der App (Median, 95. Perzentil, höchster Wert), alle zehn Sekunden abgelesen, solange die Audio-Engine läuft | Nach Ablauf des Tages |
@@ -66,14 +72,19 @@ LinkJam sendet keine Tracks, Titel, Dateinamen, Aufnahmen, Inhalte der Bibliothe
 
 Der Server speichert die Berichte ohne deine IP-Adresse und ohne die Kopfzeilen der Anfrage, mit dem Eingang auf die volle Stunde gerundet. Cloudflare sieht die IP-Adresse, während es die Anfrage zustellt. Protokolle sind für diesen Server ausgeschaltet. Die Berichte werden 12 Monate nach Eingang gelöscht.
 
+## Käufe
+
+Abos und Käufe von Pro laufen über Apple im App Store. Ich bekomme dabei weder Zahlungsdaten noch deinen Namen oder deine Apple-ID. LinkJam prüft den Stand deiner Käufe über Apples StoreKit auf dem Gerät und merkt sich den letzten Stand dort, damit Pro auch ohne Netz gilt. Wiederherstellen und Einlösen von Codes laufen ebenfalls über Apple. Für die Zahlung gilt die Datenschutzrichtlinie von Apple.
+
 ## Auftragsverarbeiter und Übermittlung in die USA
 
-Alle genannten Server (Signalserver, TURN-Relais, Controller-Vorlagen, Diagnose) laufen bei Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, die die Daten in meinem Auftrag nach ihrem Data Processing Addendum verarbeitet. Dabei können Daten in den USA verarbeitet werden. Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert, die Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission zu diesem Rahmen vom 10. Juli 2023.
+Alle genannten Server (Signalserver, TURN-Relais, Controller-Vorlagen, Diagnose, die Seite linkjam.app) laufen bei Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, die die Daten in meinem Auftrag nach ihrem Data Processing Addendum verarbeitet. Dabei können Daten in den USA verarbeitet werden. Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert, die Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission zu diesem Rahmen vom 10. Juli 2023.
 
 ## Rechtsgrundlagen
 
 - „Share Diagnostics“: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Der Widerruf berührt Berichte nicht, die vorher gesendet wurden.
 - Online-Sitzungen: Bereitstellung der Funktion, die du startest (Art. 6 Abs. 1 lit. b DSGVO).
+- Käufe: Erfüllung des Kaufs oder Abos (Art. 6 Abs. 1 lit. b DSGVO).
 - Nachladen der Controller-Vorlagen: mein berechtigtes Interesse an richtigen Controller-Vorlagen für alle, die LinkJam nutzen (Art. 6 Abs. 1 lit. f DSGVO). Du kannst jederzeit widersprechen, indem du das Nachladen ausschaltest.
 
 ## Deine Rechte
