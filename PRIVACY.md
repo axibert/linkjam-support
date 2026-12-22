@@ -47,7 +47,7 @@ When you share the room code with Share Code, the text contains a link to linkja
 
 When LinkJam starts, it asks a server that I run on Cloudflare for corrected controller templates and downloads newer ones. The request contains no identifier. Like every internet request, it shows Cloudflare your IP address and the usual technical header with app and system version, which are needed to deliver the answer. The server stores none of it.
 
-This is on by default. You can turn it off under Settings, MIDI, MIDI Settings, Update Controller Templates. LinkJam then keeps using the templates it already has.
+This is on by default. You can turn it off under Settings, Controller, MIDI Settings, Update Controller Templates. LinkJam then keeps using the templates it already has.
 
 ## Share Diagnostics
 
@@ -63,7 +63,7 @@ Each report contains the app version, build number and platform (iPad, iPhone or
 | Versions | System version, device model (for example iPad13,1), app language | Once per app version |
 | Audio output | Type of output (built-in, wired, USB, HDMI, Bluetooth, AirPlay or other), its name only for built-in, wired, USB and HDMI outputs, number of channels, sample rate, buffer size, how often it was used that day | At most once a day |
 | Crashes and hangs | From Apple's MetricKit: type (crash, hang, CPU), device model, system version, build, exception type and code, signal, reason for termination without file paths, name of the exception without its message, duration or CPU time, and the call stack as binary name, UUID and offset | When the system delivers them |
-| Feature use | For each day, numbers only: how often you trigger features on screen or with a controller (setting, playing and deleting hot cues, saved loops, loops and auto loop, loop length, beat jump, roll, slicer, sync, key lock, slip, recording, sampler pads, mute and solo per stem, reverb and delay, keys on your partner's deck), how often you load tracks from the library (split into Apple Music and file), how often you open views such as Settings, the library or the plugin browser, how often you switch stems on, start sessions (split into host and guest), open an invite link, load instruments and effects and connect MIDI devices, how often you buy something (per product: Pro monthly, Pro yearly, Lifetime, Online) and whether a purchase happened on a device that had joined a session as a guest, whether a MIDI controller was used, the highest number of decks playing at once, and the minutes the app was in the foreground, decks were playing, a session was running and the device was in portrait or landscape | After the day has ended |
+| Feature use | For each day, numbers only: how often you trigger features on screen or with a controller (setting, playing and deleting hot cues, saved loops, loops and auto loop, loop length, beat jump, roll, slicer, sync, key lock, slip, recording, sampler pads, mute and solo per stem, reverb and delay, keys on your partner's deck), how often you load tracks from the library (split into Apple Music and file), how often you open views such as Settings, the library or the plugin browser, how often you switch stems on, start sessions (split into host and guest), open an invite link, load instruments and effects and connect MIDI devices, how often you buy something (per product: Pro for iPad and iPhone, for the Mac, for all devices or as an add-on for the other one), how often the trial week starts and the purchase view appears and whether a purchase happened on a device that had joined a session as a guest, whether a MIDI controller was used, the highest number of decks playing at once, and the minutes the app was in the foreground, decks were playing, a session was running and the device was in portrait or landscape | After the day has ended |
 | Plugins | For each day and Audio Unit plugin (effect, instrument, MIDI effect): type, the plugin's four-character codes, manufacturer and name as the system lists them, version, how often it was loaded and how long loading took (median and longest), how often loading failed, with the error code | After the day has ended |
 | Analysis | Summarised per day: how many tracks were analysed for tempo and beat grid and how many were separated into stems, how long that took, in seconds and relative to the track length (median, 95th percentile, longest), how long the first result took, by which path (loading onto a deck, library analysis) and on which processor (Neural Engine or fallback on the CPU), and how often and why it failed | After the day has ended |
 | Performance | Device model, system version and, for each day and number of decks playing, the app's processor load (median, 95th percentile, highest), read every ten seconds while the audio engine runs | After the day has ended |
@@ -71,6 +71,12 @@ Each report contains the app version, build number and platform (iPad, iPhone or
 LinkJam does not send tracks, titles, file names, recordings, library contents, lengths of individual tracks, plugin presets or settings, session partners, names of Bluetooth or AirPlay devices, or MIDI devices from the network (their names are often those of a computer or a person). Feature use, plugin, analysis and performance figures carry only the day, never a time. No report contains an identifier of your device, your installation or you.
 
 The server stores the reports without your IP address and without request headers, with the time of receipt rounded to the full hour. Cloudflare sees the IP address while delivering the request. Logging is turned off for this server. Reports are deleted 12 months after receipt.
+
+## Controller reports
+
+If a controller does not work correctly, you can test it under Settings, Controller, MIDI Settings, Check Controller and send me the result with Send Report. LinkJam sends this one report and only when you tap the button, even if Share Diagnostics is off. It contains the app version, build number and platform, the name, manufacturer and model of the controller, on a Mac the USB vendor and product ID, the type of connection, the template and its version, your reassignments and learned mappings, which controls responded, the MIDI messages the template does not know, and your own text if you write one. For Bluetooth and network connections the name, manufacturer and model are left out. LinkJam removes email addresses from the text before sending. Please do not write anything personal in it.
+
+The report goes to the same server as the Share Diagnostics reports, without an identifier of your device or you, without your IP address and with the time of receipt rounded to the full hour. It is deleted 12 months after receipt. Because nothing in it points to you, I cannot find a single report again later.
 
 ## Purchases
 
@@ -83,6 +89,7 @@ All servers mentioned above (signaling, TURN relay, controller templates, diagno
 ## Legal basis
 
 - Share Diagnostics: your consent (Art. 6(1)(a) GDPR). Withdrawing it does not affect reports sent before.
+- Controller reports: your consent, which you give by tapping Send Report (Art. 6(1)(a) GDPR).
 - Online sessions: providing the function you start (Art. 6(1)(b) GDPR).
 - Purchases: performing the purchase (Art. 6(1)(b) GDPR).
 - Controller template updates: my legitimate interest in correct controller templates for everyone who uses LinkJam (Art. 6(1)(f) GDPR). You can object at any time by turning the update off.
