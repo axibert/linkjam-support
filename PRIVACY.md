@@ -74,7 +74,7 @@ The server stores the reports without your IP address and without request header
 
 ## Purchases
 
-Pro subscriptions and purchases go through Apple in the App Store. I receive no payment details, no name and no Apple ID. LinkJam checks your purchases with Apple's StoreKit on the device and keeps the latest state there, so Pro also works offline. Restoring purchases and redeeming codes also go through Apple. Apple's privacy policy applies to the payment.
+Pro purchases go through Apple in the App Store. I receive no payment details, no name and no Apple ID. LinkJam checks your purchases with Apple's StoreKit on the device and keeps the latest state there, so Pro also works offline. Restoring purchases and redeeming codes also go through Apple. Apple's privacy policy applies to the payment.
 
 ## Service provider and transfer to the USA
 
@@ -84,7 +84,7 @@ All servers mentioned above (signaling, TURN relay, controller templates, diagno
 
 - Share Diagnostics: your consent (Art. 6(1)(a) GDPR). Withdrawing it does not affect reports sent before.
 - Online sessions: providing the function you start (Art. 6(1)(b) GDPR).
-- Purchases: performing the purchase or subscription (Art. 6(1)(b) GDPR).
+- Purchases: performing the purchase (Art. 6(1)(b) GDPR).
 - Controller template updates: my legitimate interest in correct controller templates for everyone who uses LinkJam (Art. 6(1)(f) GDPR). You can object at any time by turning the update off.
 
 ## Your rights

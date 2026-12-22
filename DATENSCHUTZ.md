@@ -74,7 +74,7 @@ Der Server speichert die Berichte ohne deine IP-Adresse und ohne die Kopfzeilen 
 
 ## Käufe
 
-Abos und Käufe von Pro laufen über Apple im App Store. Ich bekomme dabei weder Zahlungsdaten noch deinen Namen oder deine Apple-ID. LinkJam prüft den Stand deiner Käufe über Apples StoreKit auf dem Gerät und merkt sich den letzten Stand dort, damit Pro auch ohne Netz gilt. Wiederherstellen und Einlösen von Codes laufen ebenfalls über Apple. Für die Zahlung gilt die Datenschutzrichtlinie von Apple.
+Käufe von Pro laufen über Apple im App Store. Ich bekomme dabei weder Zahlungsdaten noch deinen Namen oder deine Apple-ID. LinkJam prüft den Stand deiner Käufe über Apples StoreKit auf dem Gerät und merkt sich den letzten Stand dort, damit Pro auch ohne Netz gilt. Wiederherstellen und Einlösen von Codes laufen ebenfalls über Apple. Für die Zahlung gilt die Datenschutzrichtlinie von Apple.
 
 ## Auftragsverarbeiter und Übermittlung in die USA
 
@@ -84,7 +84,7 @@ Alle genannten Server (Signalserver, TURN-Relais, Controller-Vorlagen, Diagnose,
 
 - „Share Diagnostics“: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Der Widerruf berührt Berichte nicht, die vorher gesendet wurden.
 - Online-Sitzungen: Bereitstellung der Funktion, die du startest (Art. 6 Abs. 1 lit. b DSGVO).
-- Käufe: Erfüllung des Kaufs oder Abos (Art. 6 Abs. 1 lit. b DSGVO).
+- Käufe: Erfüllung des Kaufs (Art. 6 Abs. 1 lit. b DSGVO).
 - Nachladen der Controller-Vorlagen: mein berechtigtes Interesse an richtigen Controller-Vorlagen für alle, die LinkJam nutzen (Art. 6 Abs. 1 lit. f DSGVO). Du kannst jederzeit widersprechen, indem du das Nachladen ausschaltest.
 
 ## Deine Rechte
