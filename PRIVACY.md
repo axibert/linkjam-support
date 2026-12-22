@@ -1,6 +1,6 @@
 # LinkJam Privacy Policy
 
-**Last updated:** December 16, 2026
+**Last updated:** December 22, 2026
 
 ## Responsible for data processing
 
@@ -33,7 +33,7 @@ Tempo sync with Ableton Link and audio over Link Audio run in your local network
 
 An online session connects your device with one other device over the internet.
 
-To open or join a room, the app contacts a signaling server that I run on Cloudflare. It creates a six-character room code and passes the connection handshake between the two devices (connection offers and network candidates, which contain the IP addresses of both devices). It does not store these messages. A room with fewer than two devices is closed after 30 minutes.
+To open or join a room, the app contacts a signaling server that I run on Cloudflare. It creates a six-character room code and passes the connection handshake between the two devices (connection offers and network candidates, which contain the IP addresses of both devices). It does not store these messages. To keep anyone from flooding the server with requests, it counts how often rooms are opened and connections are made from one internet connection. For this it stores a checksum of the IP address until midnight (UTC), made with a random value that is created anew every day and deleted together with the counts. The IP address itself is kept in memory only, to count connections per minute. The legal basis is my legitimate interest in protecting the service from abuse (Art. 6(1)(f) GDPR). A room with fewer than two devices is closed after 30 minutes.
 
 Audio and session data then travel directly between the two devices and are encrypted end to end (WebRTC data channels with DTLS). To find a direct path, each device asks Cloudflare's STUN server for its public IP address. If a direct connection is not possible, a Cloudflare TURN relay forwards the encrypted packets without being able to read them.
 

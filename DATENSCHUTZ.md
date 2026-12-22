@@ -1,6 +1,6 @@
 # Datenschutzerklärung LinkJam
 
-**Stand:** 16. Dezember 2026
+**Stand:** 22. Dezember 2026
 
 ## Verantwortlicher
 
@@ -33,7 +33,7 @@ Der Tempoabgleich über Ableton Link und Audio über Link Audio laufen in deinem
 
 Eine Online-Sitzung verbindet dein Gerät über das Internet mit einem zweiten Gerät.
 
-Um einen Raum zu öffnen oder ihm beizutreten, wendet sich die App an einen Signalserver, den ich bei Cloudflare betreibe. Er vergibt einen sechsstelligen Raumcode und reicht den Verbindungsaufbau zwischen den beiden Geräten weiter (Verbindungsangebote und Netzwerkkandidaten, in denen die IP-Adressen beider Geräte stehen). Er speichert diese Nachrichten nicht. Ein Raum mit weniger als zwei Geräten wird nach 30 Minuten geschlossen.
+Um einen Raum zu öffnen oder ihm beizutreten, wendet sich die App an einen Signalserver, den ich bei Cloudflare betreibe. Er vergibt einen sechsstelligen Raumcode und reicht den Verbindungsaufbau zwischen den beiden Geräten weiter (Verbindungsangebote und Netzwerkkandidaten, in denen die IP-Adressen beider Geräte stehen). Er speichert diese Nachrichten nicht. Damit niemand den Server mit Anfragen überlastet, zählt er, wie oft von einem Internetanschluss Räume geöffnet und Verbindungen aufgebaut werden. Dafür speichert er bis Mitternacht (UTC) eine Prüfsumme der IP-Adresse, gebildet mit einem Zufallswert, der jeden Tag neu entsteht und mit den Zählern gelöscht wird. Die IP-Adresse selbst hält er nur im Arbeitsspeicher, um Verbindungen je Minute zu zählen. Rechtsgrundlage ist mein berechtigtes Interesse, den Dienst vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Ein Raum mit weniger als zwei Geräten wird nach 30 Minuten geschlossen.
 
 Audio und Daten der Sitzung gehen danach direkt zwischen den beiden Geräten und sind Ende-zu-Ende verschlüsselt (WebRTC-Datenkanäle mit DTLS). Um einen direkten Weg zu finden, fragt jedes Gerät den STUN-Server von Cloudflare nach seiner öffentlichen IP-Adresse. Ist keine direkte Verbindung möglich, leitet ein TURN-Relais von Cloudflare die verschlüsselten Pakete weiter, ohne sie lesen zu können.
 
