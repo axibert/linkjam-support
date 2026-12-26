@@ -18,8 +18,9 @@ LinkJam fragt nach diesen Berechtigungen:
 
 - Musikbibliothek, um Tracks zu laden.
 - Mikrofon, für Audio-Eingangskanäle.
+- Kamera, um dich in deinem Livestream zu zeigen oder dieses Gerät als Kamera für ein anderes deiner Geräte zu nutzen. LinkJam fragt danach, wenn du eine Kamera wählst.
 - Bluetooth, um kabellose MIDI-Controller zu verbinden.
-- Lokales Netzwerk, für Ableton Link, Link Audio und Sitzungen mit Geräten in der Nähe.
+- Lokales Netzwerk, für Ableton Link, Link Audio, Sitzungen mit Geräten in der Nähe und das Bild eines zweiten Geräts von dir.
 
 Die App schreibt technische Protokolle (Zeitverhalten des Sync, eine Liste der angeschlossenen MIDI-Geräte mit der Vorlage, die jedes nutzt) in ihren eigenen Ordner, den du in der Dateien-App öffnen kannst. Diese Dateien verlassen dein Gerät nur, wenn du sie selbst teilst oder, bei einem Auszug aus der Liste der MIDI-Geräte, wenn „Share Diagnostics“ an ist (siehe unten).
 
@@ -28,6 +29,12 @@ Die App merkt sich auf dem Gerät, ob es schon einmal als Gast in einer Online-S
 ## Ableton Link und Link Audio
 
 Der Tempoabgleich über Ableton Link und Audio über Link Audio laufen in deinem lokalen Netzwerk direkt zwischen den Geräten. Ein Server ist nicht beteiligt.
+
+## Livestream
+
+Gehst du live, schickt dein Gerät Bild und Ton deines Streams direkt an den Dienst oder Server, den du auswählst, zum Beispiel YouTube oder Twitch. Ich bekomme davon nichts. Was der Dienst mit deinem Stream macht, steht in seiner eigenen Datenschutzerklärung.
+
+Du kannst die Kamera oder den Bildschirm eines zweiten Geräts ins Bild nehmen. Dafür koppelst du die beiden Geräte einmal mit einem Code. Das Bild geht dann verschlüsselt in deinem lokalen Netzwerk von einem Gerät zum anderen. Ein Server ist nicht beteiligt.
 
 ## Online-Sitzungen
 

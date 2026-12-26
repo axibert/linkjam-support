@@ -18,8 +18,9 @@ LinkJam asks for these permissions:
 
 - Music library, to load tracks.
 - Microphone, for audio input channels.
+- Camera, to show yourself in your live stream or to use this device as a camera for another one of yours. LinkJam asks when you choose a camera.
 - Bluetooth, to connect wireless MIDI controllers.
-- Local network, for Ableton Link, Link Audio and sessions with devices nearby.
+- Local network, for Ableton Link, Link Audio, sessions with devices nearby and video from another device of yours.
 
 The app writes technical logs (sync timing, a list of the MIDI devices you connected and the template each one uses) to its own folder, which you can open in the Files app. These files leave your device only if you share them yourself or, for an extract of the MIDI device list, if Share Diagnostics is on (see below).
 
@@ -28,6 +29,12 @@ The app remembers on the device whether it has joined an online session as a gue
 ## Ableton Link and Link Audio
 
 Tempo sync with Ableton Link and audio over Link Audio run in your local network, directly between devices. No server is involved.
+
+## Live streaming
+
+When you go live, your device sends the picture and sound of your stream directly to the service or server you choose, for example YouTube or Twitch. I receive none of it. What the service does with your stream is covered by its own privacy policy.
+
+You can add the camera or the screen of a second device to the picture. You pair the two devices once with a code. The video then travels encrypted from one device to the other in your local network. No server is involved.
 
 ## Online sessions
 
