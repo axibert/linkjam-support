@@ -32,7 +32,7 @@ Der Tempoabgleich über Ableton Link und Audio über Link Audio laufen in deinem
 
 ## Livestream
 
-Gehst du live, schickt dein Gerät Bild und Ton deines Streams direkt an den Dienst oder Server, den du auswählst, zum Beispiel YouTube oder Twitch. Ich bekomme davon nichts. Was der Dienst mit deinem Stream macht, steht in seiner eigenen Datenschutzerklärung.
+Gehst du live, schickt dein Gerät Bild und Ton deines Streams direkt an den Dienst oder Server, den du auswählst, zum Beispiel Twitch. Ich bekomme davon nichts. Was der Dienst mit deinem Stream macht, steht in seiner eigenen Datenschutzerklärung.
 
 Du kannst die Kamera oder den Bildschirm eines zweiten Geräts ins Bild nehmen. Dafür koppelst du die beiden Geräte einmal mit einem Code. Das Bild geht dann verschlüsselt in deinem lokalen Netzwerk von einem Gerät zum anderen. Ein Server ist nicht beteiligt.
 

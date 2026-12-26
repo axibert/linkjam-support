@@ -32,7 +32,7 @@ Tempo sync with Ableton Link and audio over Link Audio run in your local network
 
 ## Live streaming
 
-When you go live, your device sends the picture and sound of your stream directly to the service or server you choose, for example YouTube or Twitch. I receive none of it. What the service does with your stream is covered by its own privacy policy.
+When you go live, your device sends the picture and sound of your stream directly to the service or server you choose, for example Twitch. I receive none of it. What the service does with your stream is covered by its own privacy policy.
 
 You can add the camera or the screen of a second device to the picture. You pair the two devices once with a code. The video then travels encrypted from one device to the other in your local network. No server is involved.
 
